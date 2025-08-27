@@ -160,7 +160,7 @@ export function WeightChart({ data, goal }: WeightChartProps) {
                 strokeWidth={2}
                 label={{ 
                   value: `Objetivo: ${goal} kg`, 
-                  position: "topRight",
+                  position: "insideTopRight",
                   style: { 
                     fill: "var(--color-goal)", 
                     fontSize: "12px",
