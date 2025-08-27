@@ -15,6 +15,7 @@ interface WeightEntry {
 
 export default function Home() {
   const [weightData, setWeightData, isLoaded] = useLocalStorage<WeightEntry[]>("weightTracker", []);
+  const [goal, setGoal, isGoalLoaded] = useLocalStorage<number | null>("weightGoal", null);
 
   const handleAddWeight = (entry: WeightEntry) => {
     setWeightData((prevData) => [...prevData, entry]);
@@ -32,7 +33,11 @@ export default function Home() {
     setWeightData((prevData) => prevData.filter((entry) => entry.id !== id));
   };
 
-  if (!isLoaded) {
+  const handleUpdateGoal = (newGoal: number | null) => {
+    setGoal(newGoal);
+  };
+
+  if (!isLoaded || !isGoalLoaded) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex items-center gap-3">
@@ -58,11 +63,15 @@ export default function Home() {
 
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-1">
-            <WeightForm onAddWeight={handleAddWeight} />
+            <WeightForm 
+              onAddWeight={handleAddWeight} 
+              goal={goal}
+              onUpdateGoal={handleUpdateGoal}
+            />
           </div>
           
           <div className="lg:col-span-2">
-            <WeightChart data={weightData} />
+            <WeightChart data={weightData} goal={goal} />
           </div>
         </div>
 
